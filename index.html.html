@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081d2a">
+<title>True Value Collections — Certificate Portal</title>
+<style>
+:root{--bg:#071923;--panel:#102b39;--panel2:#143646;--gold:#d8a84e;--gold2:#f2d28e;--white:#f6f7f5;--muted:#a9bbc2;--line:#ffffff18;--green:#53d6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#174253 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:0 26px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:43px;height:43px;border:1px solid #d8a84e99;border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:900;letter-spacing:-2px;background:linear-gradient(145deg,#ffffff10,#ffffff03);font-size:17px}.brand b{display:block;font-size:13px;letter-spacing:.12em}.brand small{display:block;font-size:9px;letter-spacing:.24em;color:var(--gold2);margin-top:4px}
+nav{display:flex;gap:25px}nav a{font-size:12px;color:#c3d1d5;text-decoration:none}nav a:hover{color:var(--gold2)}
+.hero{max-width:900px;margin:0 auto;text-align:center;padding:84px 22px 72px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d8a84e55;color:var(--gold2);padding:8px 13px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.18em;background:#d8a84e0c}.spark{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.03;letter-spacing:-.055em;margin:23px 0 15px;font-weight:750}h1 span{color:var(--gold2)}.lead{max-width:590px;margin:0 auto;color:#b5c5cb;font-size:15px;line-height:1.7}
+.search{max-width:690px;margin:34px auto 0;padding:8px;display:flex;gap:8px;background:#f8faf9;border-radius:15px;box-shadow:0 20px 70px #0006}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#10232c;padding:0 16px;font:500 14px inherit;font-size:15px}.search input::placeholder{color:#829199}.goldbtn{border:0;border-radius:10px;background:linear-gradient(135deg,#f0ce87,#c18b35);color:#1a2930;padding:14px 22px;font-weight:850;font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:0 7px 18px #a8762633}.goldbtn:hover{filter:brightness(1.07);transform:translateY(-1px)}.micro{color:#81969e;font-size:11px;margin-top:13px}
+.content{max-width:1080px;margin:0 auto;padding:0 22px 70px}.result{display:none;background:linear-gradient(145deg,#153747,#0e2937);border:1px solid #d8a84e55;border-radius:22px;padding:28px;box-shadow:0 25px 80px #0005;animation:rise .35s ease}.result.show{display:block}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.resulttop{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:21px}.verified{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:10px;font-weight:850;letter-spacing:.16em}.check{width:18px;height:18px;border:1px solid #53d6a077;border-radius:50%;display:grid;place-items:center;font-size:11px}.result h2{font-size:27px;letter-spacing:-.03em;margin:10px 0 4px}.course{color:#b6c7cd;font-size:13px}.certno{text-align:right;color:#91a6ae;font-size:10px;letter-spacing:.1em}.certno strong{display:block;color:var(--gold2);font-size:14px;letter-spacing:.02em;margin-top:7px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:21px}.item{background:#071e2a75;border:1px solid var(--line);border-radius:12px;padding:15px}.item label{display:block;color:#8da4ad;text-transform:uppercase;font-size:9px;letter-spacing:.16em;margin-bottom:8px}.item strong{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.downloadrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:23px}.downloadrow .goldbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.secondary{color:#d4e0e3;border:1px solid #ffffff2a;border-radius:10px;padding:13px 16px;text-decoration:none;font-size:12px}.secondary:hover{border-color:var(--gold)}.empty{display:none;text-align:center;border:1px solid var(--line);border-radius:16px;padding:25px;color:#b9c8cd;background:#ffffff08}.empty.show{display:block}.empty b{display:block;color:#fff;margin-bottom:6px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.trust article{border:1px solid var(--line);background:#ffffff06;border-radius:16px;padding:21px}.icon{font-size:20px;color:var(--gold2)}.trust h3{font-size:13px;margin:12px 0 6px}.trust p{font-size:11px;line-height:1.65;color:#9fb2b9;margin:0}
+.admin{margin-top:30px;border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:18px 20px}.admin summary{cursor:pointer;font-size:12px;font-weight:800;color:#d9c18f}.admin p{font-size:11px;color:#9fb2b9;line-height:1.6}.admin form{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.admin input{min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:#071923;color:white;font-size:12px}.admin button{grid-column:1/-1}.warning{font-size:10px!important;color:#d7c49d!important;background:#d8a84e12;border:1px solid #d8a84e33;padding:11px;border-radius:9px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#7f969f;font-size:10px;letter-spacing:.06em}footer b{color:#d8c18f}
+@media(max-width:650px){header{height:68px;padding:0 17px}nav{gap:12px}nav a{font-size:10px}.hero{padding:62px 18px 56px}.search{flex-direction:column;background:transparent;box-shadow:none;padding:0}.search input{background:#f8faf9;border-radius:10px;padding:16px}.goldbtn{padding:15px}.content{padding:0 14px 45px}.result{padding:20px}.resulttop{flex-direction:column}.certno{text-align:left}.details,.trust{grid-template-columns:1fr 1fr}.admin form{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){nav{display:none}.details,.trust,.admin form{grid-template-columns:1fr}.result h2{font-size:23px}}
+@media print{body{background:white;color:#111}.hero,header nav,.trust,.admin,footer,.downloadrow{display:none!important}.content{margin:0;padding:0}.result{display:block!important;background:white;color:#111;box-shadow:none;border:1px solid #aaa}.course,.item label,.certno{color:#444}.item{background:white;border:1px solid #ddd}.item strong,.certno strong{color:#111}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">TV</div><div><b>TRUE VALUE COLLECTIONS</b><small>PRIVATE LIMITED · OFFICIAL PORTAL</small></div></div>
+ <nav><a href="#verify">VERIFY</a><a href="#about">ABOUT</a></nav>
+</header>
+<section class="hero" id="verify">
+ <div class="pill"><i class="spark"></i> SECURE CERTIFICATE LOOKUP</div>
+ <h1>Verify with <span>confidence.</span></h1>
+ <p class="lead">A simple and professional way to look up certificate records. Enter a student name or certificate number to find a matching record.</p>
+ <div class="search"><input id="query" placeholder="Search student name or certificate ID…" aria-label="Student name or certificate ID"><button class="goldbtn" onclick="search()">Search&nbsp; →</button></div>
+ <div class="micro">Try the demo record: ARUSH KATOCH · TVC/FA/2025/0018</div>
+</section>
+<main class="content">
+ <section class="result" id="result" aria-live="polite">
+  <div class="resulttop"><div><div class="verified"><span class="check">✓</span> MATCHING RECORD FOUND · DEMO</div><h2 id="name"></h2><div class="course" id="course"></div></div><div class="certno">CERTIFICATE NUMBER<strong id="cert"></strong></div></div>
+  <div class="details" id="details"></div>
+  <div class="downloadrow"><a class="goldbtn" href="certificate.pdf" download="Arush_Katoch_Certificate.pdf">↓ &nbsp;Download Certificate PDF</a><button class="secondary" onclick="window.print()">Print details</button></div>
+ </section>
+ <div class="empty" id="empty"><b>No matching record found</b>Please check the spelling or certificate number and search again.</div>
+ <section class="trust" id="about">
+  <article><div class="icon">⌕</div><h3>Fast record search</h3><p>Search by student name, certificate number or registration number.</p></article>
+  <article><div class="icon">✓</div><h3>Simple verification</h3><p>View key certificate information in a clean, easy-to-read result.</p></article>
+  <article><div class="icon">⇩</div><h3>Certificate download</h3><p>Download the attached PDF when a matching demo record is found.</p></article>
+ </section>
+ <details class="admin"><summary>ADMIN DEMO · Add a record on this device</summary><p>This is a local demonstration form. It does not create a shared online database.</p>
+ <form id="adminForm"><input name="name" placeholder="Student name" required><input name="cert" placeholder="Certificate number" required><input name="course" placeholder="Course title" required><input name="institute" placeholder="Institute"><input name="reg" placeholder="Registration number"><input name="skills" placeholder="Competencies"><button class="goldbtn" type="submit">Save demo record</button></form>
+ <p class="warning"><b>Before going live:</b> connect a secure hosted database, protected administrator login, access controls and audit logs. Publish searchable personal details and downloadable certificates only with the certificate holder's authorization. This demo is not an official online verification service yet.</p>
+ </details>
+</main>
+<footer><b>TRUE VALUE COLLECTIONS PVT. LTD.</b><br>OFFICIAL CERTIFICATE PORTAL · DEMONSTRATION VERSION</footer>
+<script>
+const sample={name:"ARUSH KATOCH",cert:"TVC/FA/2025/0018",course:"CERTIFICATE OF WORK EXPERIENCE – FINANCE & ACCOUNTS",institute:"DM INSTITUTE, BAIJNATH, HP 176125",reg:"DM2025607088",skills:"Financial Accounting · Bookkeeping · GST Documentation · Invoice Management · Bank Reconciliation · Financial Reporting · MS Excel · Business Operations",issuer:"TRUE VALUE COLLECTIONS PVT. LTD."};
+function records(){try{return [sample,...JSON.parse(localStorage.getItem("tvc_premium_records")||"[]")]}catch(e){return [sample]}}
+function esc(v){return String(v||"Not provided").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function search(){let q=document.getElementById("query").value.trim().toLowerCase();let r=records().find(x=>[x.name,x.cert,x.reg].some(v=>v&&v.toLowerCase().includes(q))&&q.length>0);document.getElementById("result").classList.toggle("show",!!r);document.getElementById("empty").classList.toggle("show",!r);if(!r)return;document.getElementById("name").textContent=r.name;document.getElementById("course").textContent=r.course;document.getElementById("cert").textContent=r.cert;let f=[["Institute",r.institute],["Registration number",r.reg],["Issued by",r.issuer],["Professional competencies",r.skills]];document.getElementById("details").innerHTML=f.map(([k,v])=>`<div class="item"><label>${esc(k)}</label><strong>${esc(v)}</strong></div>`).join("");}
+document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+document.getElementById("adminForm").addEventListener("submit",e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.name=d.name.toUpperCase();d.issuer="TRUE VALUE COLLECTIONS PVT. LTD.";let a=JSON.parse(localStorage.getItem("tvc_premium_records")||"[]");a.push(d);localStorage.setItem("tvc_premium_records",JSON.stringify(a));e.target.reset();document.getElementById("query").value=d.cert;search();alert("Saved in this browser only.");});
+</script>
+</body></html>
